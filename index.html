@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Lumiere — The avant-garde marketplace connecting fashion models with clients, brands, and investors. Discover editorial talent in a curated, distraction-free environment.">
+  <title>LUMIERE — Fashion Model Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ═══ WATER ORB SVG REFRACTION ═══ -->
+  <svg style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="waterRefraction" x="-20%" y="-20%" width="140%" height="140%">
+        <!-- Displacement map for refraction -->
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.012" numOctaves="2" seed="5" result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="60" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="water-orb" id="waterOrb">
+    <div class="water-orb__refraction"></div>
+    <div class="water-orb__highlight"></div>
+  </div>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav class="nav" id="mainNav">
+    <a href="#" class="nav__logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Lumière</a>
+    <div class="nav__center" id="roleToggle">
+      <button class="nav__role-btn active" data-role="client">Client</button>
+      <button class="nav__role-btn" data-role="investor">Investor</button>
+      <button class="nav__role-btn" data-role="talent">Talent</button>
+    </div>
+    <div class="nav__links">
+      <a href="#discovery" class="nav__link">Discover</a>
+      <a href="#portal" class="nav__link">Portal</a>
+      <a href="#about" class="nav__link">About</a>
+      <button class="nav__link nav__auth-btn" id="authTrigger">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="hero">
+    <div class="hero__container">
+      <div class="hero__content">
+        <p class="hero__overline">The Curated Marketplace</p>
+        <h1 class="hero__title">Where <em>Vision</em> Meets the Face That Defines It</h1>
+        <p class="hero__subtitle">A silent, luxurious space connecting editorial talent with the brands and investors
+          who shape the future of fashion.</p>
+        <div class="hero__actions">
+          <button class="btn-primary"
+            onclick="document.getElementById('discovery').scrollIntoView({behavior:'smooth'})">Discover Talent</button>
+          <button class="btn-secondary"
+            onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Learn More</button>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__image-frame">
+          <img src="images/hero_model.png" alt="Lumiere — Editorial fashion portrait">
+          <div class="hero__stats">
+            <div class="hero__stat-item">
+              <div class="hero__stat-number" id="statTalent">—</div>
+              <div class="hero__stat-label">Talent</div>
+            </div>
+            <div class="hero__stat-item">
+              <div class="hero__stat-number" id="statBrands">—</div>
+              <div class="hero__stat-label">Brands</div>
+            </div>
+            <div class="hero__stat-item">
+              <div class="hero__stat-number" id="statInvestors">—</div>
+              <div class="hero__stat-label">Investors</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SEARCH & FILTER ═══ -->
+  <section class="search-section" id="discovery">
+    <div class="search-section__header">
+      <p class="search-section__overline">Discovery</p>
+      <h2 class="search-section__title">Find Your Next Face</h2>
+    </div>
+
+    <div class="search-bar">
+      <span class="search-bar__icon">⌕</span>
+      <input type="text" class="search-bar__input" id="searchInput"
+        placeholder="Search by name, keyword, or location — e.g. editorial, blonde, Visakhapatnam…" autocomplete="off">
+      <button class="search-bar__submit" id="searchBtn">Search</button>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <button class="filter-btn" id="genderBtn" data-filter="gender">Gender <span class="arrow">▾</span></button>
+        <div class="filter-dropdown" id="genderDropdown">
+          <div class="filter-dropdown__item" data-value="all">All</div>
+          <div class="filter-dropdown__item" data-value="female">Female</div>
+          <div class="filter-dropdown__item" data-value="male">Male</div>
+        </div>
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn" id="categoryBtn" data-filter="category">Category <span
+            class="arrow">▾</span></button>
+        <div class="filter-dropdown" id="categoryDropdown">
+          <div class="filter-dropdown__item" data-value="all">All Categories</div>
+          <div class="filter-dropdown__item" data-value="High Fashion">High Fashion</div>
+          <div class="filter-dropdown__item" data-value="Editorial">Editorial</div>
+          <div class="filter-dropdown__item" data-value="Commercial">Commercial</div>
+          <div class="filter-dropdown__item" data-value="Fitness">Fitness</div>
+          <div class="filter-dropdown__item" data-value="Runway">Runway</div>
+        </div>
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn" id="locationBtn" data-filter="location">Location <span
+            class="arrow">▾</span></button>
+        <div class="filter-dropdown" id="locationDropdown">
+          <div class="filter-dropdown__item" data-value="all">All Locations</div>
+          <div class="filter-dropdown__item" data-value="New York">New York</div>
+          <div class="filter-dropdown__item" data-value="Paris">Paris</div>
+          <div class="filter-dropdown__item" data-value="London">London</div>
+          <div class="filter-dropdown__item" data-value="Milan">Milan</div>
+          <div class="filter-dropdown__item" data-value="Tokyo">Tokyo</div>
+          <div class="filter-dropdown__item" data-value="Visakhapatnam">Visakhapatnam</div>
+        </div>
+      </div>
+      <div class="height-slider">
+        <span class="height-slider__label">Min Height</span>
+        <input type="range" class="height-slider__input" id="heightSlider" min="150" max="200" value="150" step="1">
+        <span class="height-slider__value" id="heightValue">Any</span>
+      </div>
+    </div>
+
+    <p class="results-count" id="resultsCount">Loading…</p>
+  </section>
+
+  <section class="discovery">
+    <div class="discovery__grid" id="modelGrid">
+      <!-- Rendered by JS from API -->
+    </div>
+  </section>
+
+  <!-- ═══ TALENT PORTAL — OPPORTUNITY BOARD ═══ -->
+  <section class="portal" id="portal">
+    <div class="portal__header">
+      <p class="portal__overline">Talent Portal</p>
+      <h2 class="portal__title">Open Opportunities</h2>
+      <p class="portal__subtitle">Browse campaigns, castings, and investment offers from top brands and investors. Sign
+        in as talent to apply.</p>
+    </div>
+
+    <!-- Portal Tabs -->
+    <div class="portal__tabs">
+      <button class="portal__tab active" data-tab="board">Opportunity Board</button>
+      <button class="portal__tab" data-tab="applications">My Applications</button>
+    </div>
+
+    <!-- Opportunity Type Filters -->
+    <div class="portal__filters" id="portalFilters">
+      <button class="portal__filter-btn active" data-type="all">All</button>
+      <button class="portal__filter-btn" data-type="campaign">Campaigns</button>
+      <button class="portal__filter-btn" data-type="casting">Casting Calls</button>
+      <button class="portal__filter-btn" data-type="ad">Ads</button>
+      <button class="portal__filter-btn" data-type="investment">Investment</button>
+      <button class="portal__filter-btn" data-type="sponsorship">Sponsorship</button>
+    </div>
+
+    <!-- Opportunity Cards Grid -->
+    <div class="portal__grid" id="opportunityGrid">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- My Applications (hidden by default) -->
+    <div class="portal__applications" id="applicationsPanel" style="display:none;">
+      <div id="applicationsList">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ OPPORTUNITY DETAIL MODAL ═══ -->
+  <div class="modal-backdrop" id="oppModalBackdrop">
+    <div class="modal opp-modal">
+      <button class="modal__close" id="oppModalClose">✕</button>
+      <div class="opp-modal__content">
+        <div class="opp-modal__header">
+          <span class="opp-modal__type-badge" id="oppType"></span>
+          <h2 class="opp-modal__title" id="oppTitle"></h2>
+          <p class="opp-modal__brand" id="oppBrand"></p>
+        </div>
+        <div class="opp-modal__body">
+          <div class="opp-modal__meta">
+            <div class="opp-modal__meta-item">
+              <span class="opp-modal__meta-label">Location</span>
+              <span class="opp-modal__meta-value" id="oppLocation"></span>
+            </div>
+            <div class="opp-modal__meta-item">
+              <span class="opp-modal__meta-label">Compensation</span>
+              <span class="opp-modal__meta-value" id="oppComp"></span>
+            </div>
+            <div class="opp-modal__meta-item">
+              <span class="opp-modal__meta-label">Deadline</span>
+              <span class="opp-modal__meta-value" id="oppDeadline"></span>
+            </div>
+            <div class="opp-modal__meta-item">
+              <span class="opp-modal__meta-label">Applicants</span>
+              <span class="opp-modal__meta-value" id="oppApplicants"></span>
+            </div>
+          </div>
+          <div class="opp-modal__section">
+            <h4>Description</h4>
+            <p id="oppDescription"></p>
+          </div>
+          <div class="opp-modal__section">
+            <h4>Requirements</h4>
+            <p id="oppRequirements"></p>
+          </div>
+          <div class="opp-modal__section" id="oppCoverSection">
+            <h4>Cover Note <span style="font-weight:300;font-size:0.7rem;color:#888;">(optional)</span></h4>
+            <textarea class="opp-modal__textarea" id="oppCoverNote" rows="3"
+              placeholder="Tell the brand why you're the right face for this…"></textarea>
+          </div>
+        </div>
+        <div class="opp-modal__footer">
+          <button class="btn-primary" id="oppApplyBtn">Apply Now</button>
+          <button class="btn-secondary" id="oppCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ABOUT / VALUE PROP ═══ -->
+  <section class="about" id="about">
+    <div class="about__container">
+      <div class="about__text">
+        <p class="about__overline">Why Lumière</p>
+        <h2 class="about__title">A Platform Designed Like a Gallery, Built Like a Marketplace</h2>
+        <p class="about__description">In a world cluttered by algorithms and reels, Lumière strips everything back to
+          what matters: the talent, the look, the connection. Our avant-garde interface elevates every face on the
+          platform, signaling to the industry that this is where serious business meets serious artistry.</p>
+        <div class="about__features">
+          <div class="about__feature">
+            <div class="about__feature-icon">◈</div>
+            <div class="about__feature-text">
+              <h4>Curated, Not Crowded</h4>
+              <p>Standardized digital comp cards in a distraction-free environment. Focus on talent, not noise.</p>
+            </div>
+          </div>
+          <div class="about__feature">
+            <div class="about__feature-icon">◉</div>
+            <div class="about__feature-text">
+              <h4>Prestige by Design</h4>
+              <p>The aesthetic isn't decoration — it's a functional feature. It attracts better talent and bigger
+                budgets.</p>
+            </div>
+          </div>
+          <div class="about__feature">
+            <div class="about__feature-icon">◎</div>
+            <div class="about__feature-text">
+              <h4>Capital Meets Vision</h4>
+              <p>Investors can discover and back emerging faces, funding the next generation of editorial talent.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about__visual">
+        <img src="images/model_2.png" class="about__image" alt="Editorial portrait">
+        <img src="images/model_4.png" class="about__image" alt="Fashion portrait">
+        <img src="images/model_5.png" class="about__image" alt="Model portrait">
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COMP CARD MODAL ═══ -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="compCardModal">
+      <button class="modal__close" id="modalClose">✕</button>
+      <div class="modal__layout">
+        <div class="modal__gallery">
+          <img class="modal__main-image" id="modalImage" src="" alt="Model portfolio image">
+        </div>
+        <div class="modal__details">
+          <div>
+            <p class="modal__category" id="modalCategory"></p>
+            <h2 class="modal__name" id="modalName"></h2>
+            <p class="modal__location" id="modalLocation"></p>
+            <p class="modal__bio" id="modalBio"></p>
+            <div class="modal__measurements" id="modalMeasurements"></div>
+            <div class="modal__agency" id="modalAgency">
+              <span class="modal__agency-dot"></span>
+              <span class="modal__agency-text"></span>
+            </div>
+          </div>
+          <div class="modal__actions" id="modalActions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ AUTH MODAL ═══ -->
+  <div class="modal-backdrop" id="authBackdrop">
+    <div class="modal auth-modal">
+      <button class="modal__close" id="authClose">✕</button>
+      <div class="auth-modal__content">
+        <h2 class="auth-modal__title" id="authTitle">Sign In</h2>
+        <p class="auth-modal__subtitle" id="authSubtitle">Access your Lumière account</p>
+
+        <form id="authForm" class="auth-form">
+          <div class="auth-form__field auth-form__name-field" id="nameFieldWrap" style="display:none;">
+            <label class="auth-form__label">Full Name</label>
+            <input type="text" class="auth-form__input" id="authName" placeholder="Your name">
+          </div>
+          <div class="auth-form__field">
+            <label class="auth-form__label">Email</label>
+            <input type="email" class="auth-form__input" id="authEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="auth-form__field">
+            <label class="auth-form__label">Password</label>
+            <input type="password" class="auth-form__input" id="authPassword" placeholder="••••••••" required>
+          </div>
+          <div class="auth-form__field auth-form__role-field" id="roleFieldWrap" style="display:none;">
+            <label class="auth-form__label">I am a…</label>
+            <div class="auth-form__roles">
+              <label class="auth-form__role-option">
+                <input type="radio" name="authRole" value="talent" checked> <span>Model / Talent</span>
+              </label>
+              <label class="auth-form__role-option">
+                <input type="radio" name="authRole" value="client"> <span>Client / Brand</span>
+              </label>
+              <label class="auth-form__role-option">
+                <input type="radio" name="authRole" value="investor"> <span>Investor</span>
+              </label>
+            </div>
+          </div>
+          <p class="auth-form__error" id="authError"></p>
+          <button type="submit" class="btn-primary auth-form__submit" id="authSubmitBtn">Sign In</button>
+        </form>
+
+        <p class="auth-modal__toggle">
+          <span id="authToggleText">Don't have an account?</span>
+          <button id="authToggleBtn" class="auth-modal__toggle-link">Create one</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ NOTIFICATIONS PANEL ═══ -->
+  <div class="notifications-panel" id="notificationsPanel" style="display:none;">
+    <div class="notifications-panel__header">
+      <h3 class="notifications-panel__title">Connections</h3>
+      <button class="notifications-panel__close" id="notifClose">✕</button>
+    </div>
+    <div class="notifications-panel__list" id="notifList"></div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div>
+        <div class="footer__brand">Lumière</div>
+        <p class="footer__tagline">Where vision meets the face that defines it.</p>
+      </div>
+      <div class="footer__links">
+        <div class="footer__col">
+          <h5>Platform</h5>
+          <a href="#">Discover Talent</a>
+          <a href="#">For Brands</a>
+          <a href="#">For Investors</a>
+        </div>
+        <div class="footer__col">
+          <h5>Company</h5>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer__col">
+          <h5>Legal</h5>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Lumière. All rights reserved.</span>
+      <span>Designed with silence and intention.</span>
+    </div>
+  </footer>
+
+  <!-- ═══ TOAST ═══ -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
